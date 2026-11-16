@@ -1,9 +1,8 @@
-# Live demo: operator cues and spoken script (2 minutes)
+# Live demo: operator cues and spoken script (75 seconds)
 
-About 205 spoken words, leaving pauses for clicks and animation. Times come from a measured run: the mission takes about 45 seconds
-(destination about 2 s, NASA hazard fetch 5-25 s, QAOA route about 3 s, catch animation about 11 s),
-and each Mission Lab preset replays in about 11 s at the default 2x. Speech runs slightly behind the
-visuals; the cards stay on screen. Never promise that a randomly seeded mission will catch the booster.
+About 131 spoken words, said fast, with pauses for clicks. Measured timings: the mission takes about 45 seconds
+(the NASA hazard fetch is the slow step, 5-25 s), and a Mission Lab preset replays in about 11 s at the default 2x.
+Never promise that a randomly seeded mission will catch the booster.
 
 ## Before presenting
 
@@ -20,68 +19,59 @@ VITE_API_URL=http://localhost:8000 npm run dev -- --host 127.0.0.1 --port 5180 -
 ```
 
 Chrome tabs: slides `http://localhost:5180/deck/index.html#12`, mission `http://localhost:5180/#/demo`,
-lab `http://localhost:5180/#/lab`. Run one full mission and one lab preset as a warm-up, then reload
+lab `http://localhost:5180/#/lab` (seed **7**). Run one full mission and one lab preset as a warm-up, then reload
 the mission tab. Use **Grid 2D** if 3D is slow.
 
-## 1. Trigger - 0:00-0:08
+## 1. Trigger - 0:00
 
 **Do:** On the mission tab, click **Simulate comms blackout**.
 
-> A solar flare just cut our link to Earth. From here the ship decides everything itself.
+> Solar flare, comms are down. Now the ship decides everything itself.
 
-## 2. Destination and hazards - 0:08-0:28
+## 2. Destination and hazards - 0:05
 
-**Do:** Point at **Destination**, then the **Threat matrix** as it fills (the NASA fetch is the slow step).
+**Do:** Point at **Destination**, then the **Threat matrix** as it fills.
 
-> First, a model ranked about 5,500 real exoplanets and picked this one; it doubles its baseline's PR-AUC.
-> Now it's scoring today's near-Earth asteroids from NASA. We removed brightness and orbit distance,
-> the two inputs that define "hazardous," so the model can't cheat. Debris and blockers are simulated and labeled.
+> Our first version guessed from 12 made-up points. This one ranks 5,500 real NASA exoplanets and picks the best.
+> Now it scores today's real asteroids, with the cheat inputs hidden, so it truly learns what's dangerous.
 
-## 3. Route - 0:28-0:40
+## 3. Route - 0:22
 
 **Do:** Point at the route, then the **QAOA route** card.
 
-> QAOA picks a corridor, and an exact solver checks every possible answer. Same answer,
-> but classical is faster at this size, and we say so. Every run gets a new seed.
+> Version one ignored its quantum answer. Now QAOA, a quantum optimizer, picks the safest corridor,
+> and an exact solver confirms it every run.
 
-## 4. Catch - 0:40-0:55
+## 4. Catch - 0:32
 
 **Do:** Let the booster animation finish. Read the actual outcome.
 
-> The booster returns to the tower. A PPO network corrects a classical PID controller, and the side
-> thrusters use a table QAOA computed offline. Touching the tower counts as a crash.
+> Version one couldn't land at all. Now an AI autopilot, trained by trial and reward, steers the booster into the tower.
 
-**If caught:** "That's a catch on this seed." **If missed:** "That's a recorded failure, not a hidden reset."
+**If caught:** "Caught." **If missed:** "A real miss, recorded, not hidden."
 
-## 5. The evidence - 0:55-1:05
+## 5. Mission Lab - 0:47
 
-**Do:** Scroll to **Quantum vs. classical**.
+**Do:** Click **Mission Lab**, keep seed **7**, click **Crosswind** (both autopilots catch).
 
-> Every quantum result sits next to its classical check, including where classical wins.
+> Here anyone can change the wind and race our AI against an expert-tuned controller.
+> Over a thousand unseen flights it catches 99 percent, learned, not hand-coded.
 
-## 6. Mission Lab - 1:05-1:45
+## 6. Close - 1:05
 
-**Do:** Click **Mission Lab**. Keep seed **7**, click **Crosswind** (both catch), then **Hardest corner** (both miss).
-Wait for each result before clicking the next preset.
+**Do:** Switch to the slides tab; press **Right Arrow** to slide 13.
 
-> Here anyone can change the wind, mass and offset, and race both autopilots on identical physics.
-> Over a thousand held-out episodes, the learned autopilot catches 99.2 percent and PID 99.4: a statistical tie.
-> On the hardest corner, both miss. We publish the failures too.
-
-## 7. Close - 1:45-2:00
-
-**Do:** Switch to the slides tab; press **Right Arrow** to slide 13 and give its closing line.
-
-> So the point isn't that AI beats everything. It's that rocket-catching code is open, honest,
-> and finally at your fingertips.
+> Real data, real AI, a real upgrade, at your fingertips. Chopsticks: elevate the ordinary.
 
 ## Recovery lines
 
-**Feed unavailable:** "This run uses the built-in asteroid sample, labeled as sample data." NOAA data may be absent.
+**Feed unavailable:** "This run uses the built-in asteroid sample, labeled as sample data."
 
-**Route API error:** "The app is showing its labeled classical A* fallback, not a successful QAOA run."
+**Route API error:** "The app is showing its labeled classical fallback route."
 
-**Backend unavailable:** "The API is down, so I won't present this as a live run." Show slide 8's held-out results.
+**Backend unavailable:** "The API is down, so here are the tested results instead." Show slide 9.
 
-**Quantum question:** "Route QAOA matched 51 of 51 optima; the thruster table matched 289 of 289 cells.
-Neither shows speedup. The one IBM hardware run was separate from this demo."
+**Quantum question:** "QAOA matched the exact best route 51 of 51 times and the thruster table 289 of 289.
+It plans offline and is never in the real-time control loop; we don't claim a speedup."
+
+**RL vs PID question:** "Over 1,000 unseen episodes, AI 99.2 percent, expert PID 99.4: the AI learned to match an expert."

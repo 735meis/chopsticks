@@ -26,7 +26,7 @@ Chopsticks is named after the tower arms that catch a returning booster. It runs
 - **Housekeeping.** The NASA key now comes from the `NASA_API_KEY` env var (the hardcoded key is gone), the dependency lists are fixed, there is a pinned lockfile, and there are 47 pytest tests.
 - **One real quantum-hardware run.** A script sends one thruster QUBO to a real IBM quantum computer on the free plan and scores it against brute force. It skips cleanly without an account. It ran once on IBM's 156-qubit `ibm_marrakesh` (3 s of QPU time): noise cut the chance of reading the optimal firing pattern from 9.1% to 2.4%, still about 6× random guessing (see [below](#optional-one-qubo-on-real-ibm-quantum-hardware)).
 
-Presenting? Use the [1.5-minute slideshow script](docs/SLIDESHOW_SCRIPT.md) and the [2-minute live demo script](docs/LIVE_DEMO_SCRIPT.md); for a recorded walkthrough, use the [2-minute website video script](docs/VIDEO_SCRIPT.md). [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) has a prep checklist and honest answers to likely judge questions.
+Presenting? Use the [1.5-minute slideshow script](docs/SLIDESHOW_SCRIPT.md) and the [75-second live demo script](docs/LIVE_DEMO_SCRIPT.md); for a recorded walkthrough, use the [2-minute website video script](docs/VIDEO_SCRIPT.md). [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) has a prep checklist and honest answers to likely judge questions.
 
 ---
 
@@ -133,7 +133,7 @@ chopsticks/
 │   ├── requirements-train.txt       + gymnasium, stable-baselines3, torch, pandas, pytest
 │   └── requirements-ibm.txt         + qiskit-ibm-runtime (optional hardware run)
 ├── api/index.py                     Vercel entry point wrapping backend/main.py
-├── docs/                            SLIDESHOW_SCRIPT.md (1.5 min), LIVE_DEMO_SCRIPT.md (2 min), VIDEO_SCRIPT.md (2 min), DEMO_SCRIPT.md (prep + Q&A)
+├── docs/                            SLIDESHOW_SCRIPT.md (1.5 min), LIVE_DEMO_SCRIPT.md (75 s), VIDEO_SCRIPT.md (2 min), DEMO_SCRIPT.md (prep + Q&A)
 └── frontend/src/
     ├── main.tsx                     HashRouter: /  ·  /#/demo  ·  /#/lab
     ├── LandingPage.tsx              pitch + measured results
