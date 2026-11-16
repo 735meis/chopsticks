@@ -9,7 +9,7 @@ import { C, MONO, SANS, SERIF, SHADOW } from './theme'
 // Mission Lab: anyone can set the conditions and fly the open-source RL autopilot against the PID
 // baseline on the same physics and the same seed. All physics runs in the Python env on the server.
 
-const REPO = 'https://github.com/vaishnavhi_adobe/chopsticks'
+const REPO = 'https://github.com/735meis/chopsticks'
 const BLOB = `${REPO}/blob/main/backend/`
 
 type Allocator = 'qaoa_table' | 'exact' | 'none'

@@ -709,7 +709,7 @@ export function buildSlides() {
         <div class="ln" data-d="0.4"><span>Elevate the</span></div>
         <div class="ln acc" data-d="0.6"><span class="serif">ordinary.</span></div></div>
       <div class="sub big fx" data-d="1.4" style="left:110px;top:540px;width:860px">Rocket-landing code, <b class="acc">at your fingertips.</b></div>
-      <div class="tag fx" data-d="2.0" style="left:110px;top:650px">github.com/vaishnavhi_adobe/chopsticks</div>
+      <div class="tag fx" data-d="2.0" style="left:110px;top:650px">github.com/735meis/chopsticks</div>
       <div class="sub fx" data-d="2.6" style="left:110px;top:740px;width:780px">Real NASA data. Four models, each next to a simple baseline. Quantum where it is honest, classical where it wins.</div>
       <div class="foot fx" data-d="3.0">Teaching simulator (rigid 2-D booster), not SpaceX software · press B for the appendix</div>`,
   });

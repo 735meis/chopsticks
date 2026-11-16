@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { C, MONO } from './theme'
 import './landing.css'
 
-const GITHUB_URL = 'https://github.com/vaishnavhi_adobe/chopsticks'
+const GITHUB_URL = 'https://github.com/735meis/chopsticks'
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 

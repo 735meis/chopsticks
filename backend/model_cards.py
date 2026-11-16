@@ -18,7 +18,7 @@ from functools import lru_cache
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-REPO_URL = "https://github.com/vaishnavhi_adobe/chopsticks"
+REPO_URL = "https://github.com/735meis/chopsticks"
 BLOB = f"{REPO_URL}/blob/main/backend/"
 
 
