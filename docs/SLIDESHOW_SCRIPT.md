@@ -1,86 +1,56 @@
-# Slideshow presenter script
+# Slideshow presenter script (1 minute)
 
-About 3 minutes, excluding the live demo. Speak naturally; do not read every number on screen.
-The project is Chopsticks, named after the tower arms that catch the booster; the private release repository is named `chopsticks`.
+About 150 spoken words: 55 seconds before the live demo, 5 seconds after it.
+The live demo is a separate 2 minutes ([LIVE_DEMO_SCRIPT.md](./LIVE_DEMO_SCRIPT.md)), so the whole talk runs 3 minutes.
 
 Open `http://localhost:5180/deck/index.html#1`. Press **Home** to reset, **F** for fullscreen,
-and **Right Arrow** to advance. Leave autoplay off while speaking; **A** toggles it.
-**B** opens the two appendix slides for questions.
+and **Right Arrow** to advance. Keep autoplay off (**A** toggles it). **B** opens the appendix for questions.
+Advance on the last word of each line; some slides only get a beat.
 
 ## 1. Chopsticks - 0:00
 
-> What if the code that helps a rocket land itself were at anyone's fingertips?
-> This is Chopsticks: a mission-control playground built for "Elevate the Ordinary."
+> Until now, only elite aerospace teams had code that lands rockets by themselves.
+> Chopsticks puts that code at anyone's fingertips.
 
-## 2. The problem - 0:12
+## 2-3. Problem and pitch - 0:07
 
-> A booster catch looks like magic. Understanding the guidance, optimization and control behind it
-> usually means specialist tools and aerospace expertise. We wanted to lower that barrier.
+> An open teaching simulator: change the wind, fly the booster, and see where every model fails.
 
-## 3. The pitch - 0:25
+## 4. Four prongs - 0:14
 
-> Give an ordinary person a laptop and let them experiment. Change the wind, fly the booster,
-> inspect the models, and see exactly where the system succeeds and fails.
-> This is an open teaching simulator, not flight-certified rocket software.
+> Four prongs: where to go, what's dangerous, which route, and how to catch the booster.
 
-## 4. Four prongs - 0:42
+## 5-6. Habitability and hazard - 0:20
 
-> Our mission brain answers four questions: Where should we go? What's dangerous?
-> Which route should we take? And how do we catch the returning booster?
+> On real NASA data, our habitability model beats its baseline, 0.919 to 0.459 PR-AUC.
+> The asteroid model does too, without label leakage.
 
-## 5. Habitability - 0:55
+## 7. Route - 0:30
 
-> First, real NASA exoplanet data. Our habitability model scores 0.919 PR-AUC on held-out folds,
-> versus 0.459 for logistic regression. A quantum-kernel SVM is a second opinion, not the winner:
-> the comparable classical SVM scores higher.
+> QAOA matched the exact route in 51 of 51 scenarios. Classical is faster; we claim agreement, not speedup.
 
-## 6. Hazard prediction - 1:15
+## 8. The catch - 0:37
 
-> Next, near-Earth asteroids. Gradient boosting scores 0.240 PR-AUC versus 0.138 for logistic regression.
-> We removed the two inputs that define the hazard label, so this measures a real prediction task,
-> not label leakage.
+> Our learned autopilot catches 99.2 percent of boosters; the PID controller gets 99.4.
+> That's a tie, and we say so. Quantum never runs in the control loop.
 
-## 7. Route planning - 1:32
+## 9-10. Honest metrics and quantum - 0:47
 
-> We formulate a corridor as a QUBO and solve it with simulated QAOA.
-> Across 51 test scenarios, it matches the exact optimum every time.
-> Each mission gets a new seeded layout. The classical solver is faster at this size:
-> we're showing agreement, not claiming quantum speedup.
+> Every number has a baseline, and our one IBM hardware run is labeled as an experiment.
 
-## 8. The booster catch - 1:52
+## 11. Hand-off - 0:53
 
-> A tower-aware PID controller flies the booster; a PPO-trained network learns a correction on top.
-> Across 1,000 randomized held-out episodes, RL catches 99.2 percent and PID catches 99.4 percent.
-> That's a statistical tie, and we report it.
-> The side thrusters use a QAOA table computed offline. Quantum is never in the control loop.
+> Let's put it at your fingertips.
 
-## 9. Honest metrics - 2:17
+Switch to the demo tab and run [LIVE_DEMO_SCRIPT.md](./LIVE_DEMO_SCRIPT.md) (2:00). Come back and press **Right Arrow** once.
 
-> Every result has a baseline. Sometimes ML improves the score; sometimes the simpler method wins.
-> We show both, including the failures, so users can judge the evidence themselves.
+## 12. Close - 0:55 (after the demo)
 
-## 10. Quantum, honestly - 2:30
+> Real data, honest baselines, code you can run. Chopsticks: elevate the ordinary.
 
-> Separately, we ran one small problem on a real IBM quantum computer.
-> Hardware noise reduced the optimal-answer rate. That experiment is not the live controller,
-> and it does not demonstrate a speed advantage.
+## Appendix prompts (questions only)
 
-## 11. Live demo - 2:44
-
-> Now let's put it at your fingertips: trigger a mission, then change the conditions
-> and race both autopilots on the same scenario.
-
-Switch to the demo tab and follow [LIVE_DEMO_SCRIPT.md](./LIVE_DEMO_SCRIPT.md).
-The presentation clock pauses here. Return to this slide afterward and press **Right Arrow** once.
-
-## 12. Close - 2:53
-
-> Real data. Honest baselines. Code you can inspect and run yourself.
-> Chopsticks: elevate the ordinary.
-
-## Appendix prompts
-
-**A1 - Full metrics:** "These are held-out results, not the outcome of the single run you just saw.
+**A1 - Full metrics:** "These are held-out results, not the single run you just saw.
 The Mission Lab grid is 92.7 percent RL versus 93.7 percent PID; neither controller wins everywhere."
 
 **A2 - Sources and limits:** "The planet and asteroid training data are real.
