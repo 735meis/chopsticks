@@ -630,32 +630,7 @@ export function buildSlides() {
       <div class="glab fx" data-d="1.2">Habitability</div><div class="glab fx" data-d="1.5">NEO hazard</div><div class="glab fx" data-d="1.8">Route</div><div class="glab fx" data-d="2.1">Catch</div>`,
   });
 
-  // 10 THEN VS NOW --------------------------------------------------------
-  const blochCam = (t) => rig([0, 0, 0], 40, 0.55 + 0.03 * t, 0.28, 9.4);
-  S.push({
-    id: 'v2', dur: 11, cls: 'veil',
-    states: [
-      { at: 0, trans: 2.2, spread: 0.24, sweep: 'radial', cam: blochCam, shape: { frame(t, cl) { bloch(cl, t, false); stars(cl, t, 1000, 150, T.LIGHT, 0.5); } } },
-    ],
-    html: `<div class="kicker fx" data-d="0.3" style="left:110px;top:120px"><i></i>Then vs now · original AEGIS-NAV → Chopsticks</div>
-      <div class="h m" style="left:104px;top:160px">
-        <div class="ln" data-d="0.4"><span>From a demo</span></div>
-        <div class="ln acc" data-d="0.55"><span>to the real thing.</span></div></div>
-      <div class="mt fx" data-d="1.0" style="left:110px;top:440px">
-        <table>
-          <tr><th></th><th>Original</th><th>Chopsticks</th></tr>
-          <tr class="fx" data-d="1.3"><td>Data</td><td>12 made-up points</td><td><b>5,565 planets + 42,966 asteroids</b></td></tr>
-          <tr class="fx" data-d="1.6"><td>Confidence</td><td>hard-coded 0.94</td><td><b>real, tested on unseen data</b></td></tr>
-          <tr class="fx" data-d="1.9"><td>Threat</td><td>hand-written formula</td><td><b>trained model, 1.7× baseline</b></td></tr>
-          <tr class="fx" data-d="2.2"><td>Route</td><td>quantum result ignored</td><td><b>quantum picks it, 51/51 exact</b></td></tr>
-          <tr class="fx" data-d="2.5"><td>Landing</td><td>none</td><td><b>AI booster catch, ${pctT(LANDING.rl)}</b></td></tr>
-          <tr class="fx" data-d="2.8"><td>Proof</td><td>0 tests</td><td><b>47 tests + model cards</b></td></tr>
-        </table>
-      </div>
-      <div class="spec fx" data-d="3.4" style="left:110px;top:940px">Quantum plans offline and is checked by an exact solver every run · never in the real-time control loop</div>`,
-  });
-
-  // 10b WHY AI/ML · ELEVATE THE ORDINARY -----------------------------------
+  // 10 WHY AI/ML · ELEVATE THE ORDINARY ------------------------------------
   S.push({
     id: 'why', dur: 11, cls: 'veil',
     states: [{

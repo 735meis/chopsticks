@@ -1,10 +1,10 @@
-# Slideshow presenter script (about 1.5 minutes)
+# Slideshow presenter script (about 1.4 minutes)
 
-About 300 spoken words, roughly 1.5 minutes at a fast pace (about 200 words a minute). Every line matches what is on
+About 267 spoken words, roughly 1.4 minutes at a fast pace (about 200 words a minute). Every line matches what is on
 that slide, and every technical term is explained in plain English the first time it is said.
 Open `http://localhost:5180/deck/index.html#1`. **Home** resets, **F** is fullscreen, **Right Arrow** advances,
 **A** toggles autoplay (keep it off), and **B** opens the appendix for questions.
-Advance on the last word of each line. If you run the live demo, it goes between slides 12 and 13
+Advance on the last word of each line. If you run the live demo, it goes between slides 11 and 12
 ([LIVE_DEMO_SCRIPT.md](./LIVE_DEMO_SCRIPT.md)).
 
 ## 1. Title - 0:00
@@ -66,22 +66,14 @@ Advance on the last word of each line. If you run the live demo, it goes between
 
 > Every model beats or matches its baseline, tested on data it never saw.
 
-## 10. Then vs now - 1:08
-
-**On screen:** "From a demo to the real thing." Original vs Chopsticks: 12 made-up points → 48,000 real objects,
-hard-coded 0.94 → real tested confidence, quantum result ignored → quantum picks the route, no landing → 99.2% catch, 0 → 47 tests.
-
-> Our original version used 12 made-up points and a hard-coded score. Now it is 48,000 real objects,
-> quantum actually picks the route, an AI catches the booster, and 47 tests prove it.
-
-## 11. Why AI/ML, why it elevates the ordinary - 1:18
+## 10. Why AI/ML, why it elevates the ordinary - 1:08
 
 **On screen:** "AI makes every call. Anyone can run it."
 
 > That is AI/ML at its core: trained models decide where to go, what to dodge and how to land.
 > And it elevates the ordinary: code only rocket companies had now runs in any browser and retrains on a laptop in six minutes.
 
-## 12. Try it - 1:32
+## 11. Try it - 1:21
 
 **On screen:** "Your turn at the controls." with the three site links and run commands.
 
@@ -89,7 +81,7 @@ hard-coded 0.94 → real tested confidence, quantum result ignored → quantum p
 
 (Live demo here, if presenting.)
 
-## 13. Close - 1:34
+## 12. Close - 1:23
 
 **On screen:** "Elevate the ordinary." The particle cloud forms "CHOP / STICKS" above github.com/735meis/chopsticks.
 

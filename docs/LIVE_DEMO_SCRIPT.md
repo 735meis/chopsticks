@@ -1,6 +1,6 @@
-# Live demo: operator cues and spoken script (75 seconds)
+# Live demo: operator cues and spoken script (about 70 seconds)
 
-About 131 spoken words, said fast, with pauses for clicks. Measured timings: the mission takes about 45 seconds
+About 108 spoken words, said fast, with pauses for clicks. Measured timings: the mission takes about 45 seconds
 (the NASA hazard fetch is the slow step, 5-25 s), and a Mission Lab preset replays in about 11 s at the default 2x.
 Never promise that a randomly seeded mission will catch the booster.
 
@@ -18,7 +18,7 @@ cd frontend
 VITE_API_URL=http://localhost:8000 npm run dev -- --host 127.0.0.1 --port 5180 --strictPort
 ```
 
-Chrome tabs: slides `http://localhost:5180/deck/index.html#12`, mission `http://localhost:5180/#/demo`,
+Chrome tabs: slides `http://localhost:5180/deck/index.html#11`, mission `http://localhost:5180/#/demo`,
 lab `http://localhost:5180/#/lab` (seed **7**). Run one full mission and one lab preset as a warm-up, then reload
 the mission tab. Use **Grid 2D** if 3D is slow.
 
@@ -32,21 +32,21 @@ the mission tab. Use **Grid 2D** if 3D is slow.
 
 **Do:** Point at **Destination**, then the **Threat matrix** as it fills.
 
-> Our first version guessed from 12 made-up points. This one ranks 5,500 real NASA exoplanets and picks the best.
+> First, AI ranks 5,500 real NASA exoplanets and picks the best.
 > Now it scores today's real asteroids, with the cheat inputs hidden, so it truly learns what's dangerous.
 
 ## 3. Route - 0:22
 
 **Do:** Point at the route, then the **QAOA route** card.
 
-> Version one ignored its quantum answer. Now QAOA, a quantum optimizer, picks the safest corridor,
+> Next, QAOA, a quantum optimizer, picks the safest corridor,
 > and an exact solver confirms it every run.
 
 ## 4. Catch - 0:32
 
 **Do:** Let the booster animation finish. Read the actual outcome.
 
-> Version one couldn't land at all. Now an AI autopilot, trained by trial and reward, steers the booster into the tower.
+> Now an AI autopilot, trained by trial and reward, steers the booster into the tower.
 
 **If caught:** "Caught." **If missed:** "A real miss, recorded, not hidden."
 
@@ -59,9 +59,9 @@ the mission tab. Use **Grid 2D** if 3D is slow.
 
 ## 6. Close - 1:05
 
-**Do:** Switch to the slides tab; press **Right Arrow** to slide 13.
+**Do:** Switch to the slides tab; press **Right Arrow** to slide 12.
 
-> Real data, real AI, a real upgrade, at your fingertips. Chopsticks: elevate the ordinary.
+> Real data, real AI, at your fingertips. Chopsticks: elevate the ordinary.
 
 ## Recovery lines
 

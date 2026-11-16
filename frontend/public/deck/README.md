@@ -14,7 +14,7 @@ python3 -m http.server 5181
 
 It is also served by the Vite dev server at `http://localhost:5173/deck/index.html` (`cd frontend && npm run dev`).
 
-[Presenter script](../../../docs/SLIDESHOW_SCRIPT.md) covers all thirteen slides.
+[Presenter script](../../../docs/SLIDESHOW_SCRIPT.md) covers all twelve slides.
 [Live demo script](../../../docs/LIVE_DEMO_SCRIPT.md) pairs spoken lines with the actual controls.
 For the prepared local presentation, use port 5180 as shown in the demo script.
 
