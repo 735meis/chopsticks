@@ -669,7 +669,7 @@ export function buildSlides() {
       <div class="h m2" style="left:104px;top:160px">
         <div class="ln" data-d="0.4"><span>AI makes every call.</span></div>
         <div class="ln acc" data-d="0.55"><span>Anyone can run it.</span></div></div>
-      <div class="sub fx" data-d="1.2" style="left:110px;top:430px;width:860px"><b>AI/ML:</b> where to go, what to dodge and how to land are all decided by models <b>trained on real NASA data</b> and scored on data they never saw.</div>
+      <div class="sub fx" data-d="1.2" style="left:110px;top:430px;width:860px"><b>AI/ML:</b> destination and hazard models learn from <b>real NASA data</b>. The landing policy learns from <b>simulated flights</b>. All are tested on held-out examples.</div>
       <div class="sub fx" data-d="2.2" style="left:110px;top:600px;width:860px"><b>Ordinary → elevated:</b> booster-catch autopilots used to live only inside elite rocket companies. Now it runs in <b class="acc">any browser</b>, and retrains on an ordinary laptop in about 6 minutes. No lab, no GPU.</div>
       <div class="tag fx" data-d="3.2" style="left:110px;top:800px">Fly it · tweak the wind · retrain it yourself</div>`,
   });
