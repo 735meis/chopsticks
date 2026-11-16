@@ -1,0 +1,110 @@
+{
+  "description": "One RCS-allocation QAOA circuit run on real IBM quantum hardware. Scored against 256-case brute force. Not used at runtime; the controller reads the precomputed table.",
+  "is_real_hardware": true,
+  "backend": "ibm_marrakesh",
+  "backend_qubits": 156,
+  "calibration_snapshot": null,
+  "job_id": "dbt7h8req3sc73evfkl0",
+  "qpu_seconds": 3,
+  "ibm_timestamps": {
+    "created": "2026-11-16T03:29:39.789271Z",
+    "finished": "2026-11-16T03:50:17.764577Z",
+    "running": "2026-11-16T03:50:12.431918Z"
+  },
+  "run_utc": "2026-11-16T03:50:18+00:00",
+  "command_u": [
+    0.75,
+    -0.375
+  ],
+  "lambda": 0.05,
+  "shots": 4096,
+  "exact": {
+    "pattern": "00101010",
+    "cost": 0.070903,
+    "n_optimal": 1,
+    "solve_s": 0.0001979160006158054
+  },
+  "circuit": {
+    "logical_qubits": 8,
+    "qaoa_reps": 2,
+    "angles": [
+      1.2267,
+      -0.547,
+      -0.4852,
+      0.5178
+    ],
+    "logical_two_qubit_gates": 112,
+    "transpiled_depth": 346,
+    "transpiled_two_qubit_gates": 203,
+    "physical_qubits": [
+      35,
+      34,
+      33,
+      52,
+      55,
+      39,
+      54,
+      53
+    ]
+  },
+  "results": {
+    "ideal_simulator": {
+      "p_optimal": 0.09129,
+      "optimal_rank": 1,
+      "top_pattern_is_optimal": true,
+      "best_seen_is_optimal": true,
+      "mean_cost": 0.21662,
+      "quality_vs_random": 0.8491
+    },
+    "device": {
+      "p_optimal": 0.02441,
+      "optimal_rank": 6,
+      "top_pattern_is_optimal": false,
+      "best_seen_is_optimal": true,
+      "mean_cost": 0.51499,
+      "quality_vs_random": 0.5401
+    },
+    "uniform_random": {
+      "p_optimal": 0.00391,
+      "optimal_rank": null,
+      "top_pattern_is_optimal": null,
+      "best_seen_is_optimal": null,
+      "mean_cost": 1.03646,
+      "quality_vs_random": 0.0
+    }
+  },
+  "top_patterns": [
+    {
+      "pattern": "10111010",
+      "count": 153,
+      "cost": 0.2059,
+      "optimal": false
+    },
+    {
+      "pattern": "10011010",
+      "count": 125,
+      "cost": 0.08757,
+      "optimal": false
+    },
+    {
+      "pattern": "11101010",
+      "count": 122,
+      "cost": 0.10424,
+      "optimal": false
+    },
+    {
+      "pattern": "00111010",
+      "count": 120,
+      "cost": 0.10479,
+      "optimal": false
+    },
+    {
+      "pattern": "10001010",
+      "count": 118,
+      "cost": 0.18924,
+      "optimal": false
+    }
+  ],
+  "wait_s": 1238.47,
+  "distinct_patterns_measured": 254
+}

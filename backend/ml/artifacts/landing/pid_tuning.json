@@ -1,0 +1,195 @@
+{
+  "method": "random search + 4 rounds of local refinement; finalists re-checked on a separate validation set",
+  "tuning_set": {
+    "seed": 777,
+    "n": 240,
+    "mix": "120 randomized, 80 hard corners, 40 lab-style"
+  },
+  "validation_set": {
+    "seed": 31000,
+    "n": 300,
+    "mix": "150 randomized, 100 hard corners, 50 lab-style"
+  },
+  "candidates_evaluated": 401,
+  "chosen": {
+    "gains": {
+      "a_brake": 3.153,
+      "vy_touch": 1.19,
+      "gate_margin": 11.717,
+      "cone": 0.045,
+      "settle_x": 3.695,
+      "settle_vx": 1.024,
+      "settle_th_deg": 3.327,
+      "ay_min": 6.983,
+      "tilt_final_deg": 4.093,
+      "commit_band": 38.796,
+      "k_x": 0.238,
+      "a_lat": 1.011,
+      "vx_max": 15.743,
+      "x_aim": 0.193,
+      "k_vx": 0.539,
+      "ki_vx": 0.039,
+      "k_vy": 1.734,
+      "ki_vy": 0.134,
+      "tilt_max_deg": 16.54,
+      "k_th": 2.268,
+      "k_om": 3.461,
+      "rcs_alt": 148.807,
+      "rcs_share": 0.316,
+      "tail_margin": 0.5,
+      "lookahead": 0.673,
+      "x_lead": 0.414,
+      "x_wind": 1.424,
+      "boost": 0.907
+    },
+    "tune_success": 1.0,
+    "val_success": 1.0,
+    "val_fuel_kg": 22376.4
+  },
+  "finalists": [
+    {
+      "success": 1.0,
+      "val_success": 1.0,
+      "val_fuel": 22376.402333333335
+    },
+    {
+      "success": 1.0,
+      "val_success": 1.0,
+      "val_fuel": 22541.032333333333
+    },
+    {
+      "success": 1.0,
+      "val_success": 0.9966666666666667,
+      "val_fuel": 22533.495317725756
+    },
+    {
+      "success": 1.0,
+      "val_success": 0.9966666666666667,
+      "val_fuel": 22721.635785953174
+    },
+    {
+      "success": 1.0,
+      "val_success": 1.0,
+      "val_fuel": 22788.853000000003
+    },
+    {
+      "success": 1.0,
+      "val_success": 1.0,
+      "val_fuel": 22789.218666666664
+    }
+  ],
+  "search_space": {
+    "a_brake": [
+      2.5,
+      6.0
+    ],
+    "vy_touch": [
+      1.0,
+      2.5
+    ],
+    "gate_margin": [
+      3.0,
+      15.0
+    ],
+    "cone": [
+      0.0,
+      2.0
+    ],
+    "settle_x": [
+      1.0,
+      4.0
+    ],
+    "settle_vx": [
+      0.5,
+      2.5
+    ],
+    "settle_th_deg": [
+      1.0,
+      6.0
+    ],
+    "ay_min": [
+      4.0,
+      9.0
+    ],
+    "tilt_final_deg": [
+      2.0,
+      8.0
+    ],
+    "commit_band": [
+      5.0,
+      80.0
+    ],
+    "k_x": [
+      0.1,
+      0.6
+    ],
+    "a_lat": [
+      0.5,
+      2.5
+    ],
+    "vx_max": [
+      6.0,
+      16.0
+    ],
+    "x_aim": [
+      -2.0,
+      0.5
+    ],
+    "k_vx": [
+      0.2,
+      1.2
+    ],
+    "ki_vx": [
+      0.0,
+      0.3
+    ],
+    "k_vy": [
+      0.6,
+      3.0
+    ],
+    "ki_vy": [
+      0.0,
+      0.6
+    ],
+    "tilt_max_deg": [
+      8.0,
+      18.0
+    ],
+    "k_th": [
+      1.0,
+      6.0
+    ],
+    "k_om": [
+      1.5,
+      8.0
+    ],
+    "rcs_alt": [
+      20.0,
+      150.0
+    ],
+    "rcs_share": [
+      0.3,
+      1.0
+    ],
+    "tail_margin": [
+      0.5,
+      4.0
+    ],
+    "lookahead": [
+      0.5,
+      3.0
+    ],
+    "x_lead": [
+      0.0,
+      2.5
+    ],
+    "x_wind": [
+      0.0,
+      2.5
+    ],
+    "boost": [
+      0.0,
+      5.0
+    ]
+  }
+}

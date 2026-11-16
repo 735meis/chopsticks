@@ -1,0 +1,788 @@
+{
+ "task": "P(JPL PHA flag | orbital elements)",
+ "dataset": {
+  "source": "JPL SBDB Query API (sb-kind=a, sb-group=neo)",
+  "downloaded": "2026-11-15T23:49:14+00:00",
+  "sbdb_count": 43101,
+  "n_rows": 42966,
+  "n_dropped_no_label_or_orbit": 135,
+  "n_pha": 2552,
+  "prevalence": 0.0594,
+  "definition_rule_agreement": 0.99886,
+  "definition": "PHA = (H <= 22) and (MOID <= 0.05 AU)",
+  "moid_ok_but_too_faint": 20798,
+  "moid_ok": 23335
+ },
+ "features": [
+  "a",
+  "e",
+  "i",
+  "om",
+  "w",
+  "q",
+  "ad"
+ ],
+ "excluded_features": {
+  "H (absolute magnitude)": "half of the PHA definition (H <= 22)",
+  "moid (Earth MOID)": "the other half of the PHA definition (MOID <= 0.05 AU)",
+  "diameter / albedo": "diameter is mostly estimated from H, so it encodes H",
+  "data_arc, n_obs_used, condition_code, first_obs": "survey-quality fields; brighter (lower H) objects are found earlier and observed more, so these proxy H",
+  "ma, tp, epoch": "epoch-dependent position along the orbit, not orbit shape",
+  "engineered node distances / MOID approximations": "would hand-build the excluded MOID; the model only gets raw elements"
+ },
+ "n": 42966,
+ "n_positive": 2552,
+ "prevalence": 0.0594,
+ "cv": "Stratified 5-fold CV (seed 42), identical folds for every model",
+ "models": {
+  "hgb": {
+   "cv": {
+    "pr_auc": {
+     "mean": 0.2397,
+     "std": 0.0115
+    },
+    "roc_auc": {
+     "mean": 0.8288,
+     "std": 0.006
+    },
+    "recall": {
+     "mean": 0.0153,
+     "std": 0.0029
+    },
+    "precision": {
+     "mean": 0.5271,
+     "std": 0.0742
+    },
+    "f1": {
+     "mean": 0.0297,
+     "std": 0.0055
+    },
+    "brier": {
+     "mean": 0.0501,
+     "std": 0.0003
+    }
+   },
+   "pooled_oof": {
+    "pr_auc": 0.2357,
+    "roc_auc": 0.8285
+   },
+   "train_eval_seconds": 6.91,
+   "params": {
+    "learning_rate": 0.05,
+    "max_iter": 500,
+    "max_leaf_nodes": 31,
+    "min_samples_leaf": 40,
+    "l2_regularization": 1.0,
+    "early_stopping": true,
+    "validation_fraction": 0.1,
+    "n_iter_no_change": 25,
+    "random_state": 42
+   },
+   "trees_per_fold": [
+    177,
+    204,
+    141,
+    301,
+    155
+   ],
+   "pr_curve": [
+    [
+     1.0,
+     0.0594
+    ],
+    [
+     1.0,
+     0.0609
+    ],
+    [
+     1.0,
+     0.0624
+    ],
+    [
+     1.0,
+     0.064
+    ],
+    [
+     1.0,
+     0.0658
+    ],
+    [
+     1.0,
+     0.069
+    ],
+    [
+     1.0,
+     0.0733
+    ],
+    [
+     0.9996,
+     0.0774
+    ],
+    [
+     0.9992,
+     0.0799
+    ],
+    [
+     0.9969,
+     0.0824
+    ],
+    [
+     0.9953,
+     0.0851
+    ],
+    [
+     0.9879,
+     0.0874
+    ],
+    [
+     0.9824,
+     0.0902
+    ],
+    [
+     0.9753,
+     0.093
+    ],
+    [
+     0.9639,
+     0.0956
+    ],
+    [
+     0.9549,
+     0.0986
+    ],
+    [
+     0.9467,
+     0.102
+    ],
+    [
+     0.935,
+     0.1053
+    ],
+    [
+     0.922,
+     0.1088
+    ],
+    [
+     0.9052,
+     0.1121
+    ],
+    [
+     0.8887,
+     0.1159
+    ],
+    [
+     0.8762,
+     0.1206
+    ],
+    [
+     0.8605,
+     0.1254
+    ],
+    [
+     0.8421,
+     0.1304
+    ],
+    [
+     0.819,
+     0.1353
+    ],
+    [
+     0.7974,
+     0.1412
+    ],
+    [
+     0.7716,
+     0.1471
+    ],
+    [
+     0.7457,
+     0.154
+    ],
+    [
+     0.7183,
+     0.1618
+    ],
+    [
+     0.6846,
+     0.1697
+    ],
+    [
+     0.6513,
+     0.1794
+    ],
+    [
+     0.6105,
+     0.1891
+    ],
+    [
+     0.5678,
+     0.2011
+    ],
+    [
+     0.5153,
+     0.213
+    ],
+    [
+     0.4671,
+     0.2316
+    ],
+    [
+     0.4052,
+     0.2512
+    ],
+    [
+     0.3295,
+     0.2724
+    ],
+    [
+     0.2543,
+     0.3154
+    ],
+    [
+     0.1375,
+     0.3411
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "logreg": {
+   "cv": {
+    "pr_auc": {
+     "mean": 0.1375,
+     "std": 0.003
+    },
+    "roc_auc": {
+     "mean": 0.7501,
+     "std": 0.0069
+    },
+    "recall": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "precision": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "f1": {
+     "mean": 0.0,
+     "std": 0.0
+    },
+    "brier": {
+     "mean": 0.0542,
+     "std": 0.0002
+    }
+   },
+   "pooled_oof": {
+    "pr_auc": 0.1364,
+    "roc_auc": 0.7501
+   },
+   "train_eval_seconds": 0.1,
+   "pr_curve": [
+    [
+     1.0,
+     0.0594
+    ],
+    [
+     0.9996,
+     0.0609
+    ],
+    [
+     0.9969,
+     0.0624
+    ],
+    [
+     0.9929,
+     0.0639
+    ],
+    [
+     0.9882,
+     0.0654
+    ],
+    [
+     0.9843,
+     0.0671
+    ],
+    [
+     0.9792,
+     0.0687
+    ],
+    [
+     0.9753,
+     0.0706
+    ],
+    [
+     0.9683,
+     0.0724
+    ],
+    [
+     0.9632,
+     0.0744
+    ],
+    [
+     0.9557,
+     0.0763
+    ],
+    [
+     0.9479,
+     0.0784
+    ],
+    [
+     0.9404,
+     0.0807
+    ],
+    [
+     0.9318,
+     0.083
+    ],
+    [
+     0.9197,
+     0.0852
+    ],
+    [
+     0.9075,
+     0.0876
+    ],
+    [
+     0.893,
+     0.0899
+    ],
+    [
+     0.8809,
+     0.0928
+    ],
+    [
+     0.8636,
+     0.0953
+    ],
+    [
+     0.8491,
+     0.0983
+    ],
+    [
+     0.8342,
+     0.1017
+    ],
+    [
+     0.817,
+     0.1051
+    ],
+    [
+     0.7962,
+     0.1085
+    ],
+    [
+     0.7794,
+     0.1128
+    ],
+    [
+     0.7567,
+     0.1169
+    ],
+    [
+     0.7332,
+     0.1213
+    ],
+    [
+     0.7026,
+     0.1252
+    ],
+    [
+     0.6708,
+     0.1295
+    ],
+    [
+     0.6289,
+     0.1324
+    ],
+    [
+     0.5889,
+     0.1364
+    ],
+    [
+     0.5478,
+     0.141
+    ],
+    [
+     0.5039,
+     0.1459
+    ],
+    [
+     0.4444,
+     0.147
+    ],
+    [
+     0.3926,
+     0.1516
+    ],
+    [
+     0.3319,
+     0.1537
+    ],
+    [
+     0.2735,
+     0.1584
+    ],
+    [
+     0.2104,
+     0.1625
+    ],
+    [
+     0.1485,
+     0.172
+    ],
+    [
+     0.078,
+     0.1806
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ },
+ "baselines": {
+  "physics_heuristic": {
+   "score": "-min(|q-1|, |Q-1|) in AU",
+   "cv": {
+    "pr_auc": {
+     "mean": 0.0508,
+     "std": 0.0022
+    },
+    "roc_auc": {
+     "mean": 0.4184,
+     "std": 0.0172
+    }
+   },
+   "pooled": {
+    "pr_auc": 0.0505,
+    "roc_auc": 0.4184
+   },
+   "pr_curve": [
+    [
+     1.0,
+     0.0594
+    ],
+    [
+     0.9973,
+     0.0593
+    ],
+    [
+     0.9945,
+     0.0592
+    ],
+    [
+     0.9902,
+     0.059
+    ],
+    [
+     0.9859,
+     0.0588
+    ],
+    [
+     0.9788,
+     0.0585
+    ],
+    [
+     0.9737,
+     0.0583
+    ],
+    [
+     0.9628,
+     0.0578
+    ],
+    [
+     0.9561,
+     0.0575
+    ],
+    [
+     0.944,
+     0.057
+    ],
+    [
+     0.9338,
+     0.0565
+    ],
+    [
+     0.9236,
+     0.0561
+    ],
+    [
+     0.9118,
+     0.0556
+    ],
+    [
+     0.9016,
+     0.0553
+    ],
+    [
+     0.8852,
+     0.0546
+    ],
+    [
+     0.8715,
+     0.0542
+    ],
+    [
+     0.8495,
+     0.0533
+    ],
+    [
+     0.8346,
+     0.0529
+    ],
+    [
+     0.8143,
+     0.0521
+    ],
+    [
+     0.7974,
+     0.0516
+    ],
+    [
+     0.7743,
+     0.0507
+    ],
+    [
+     0.7543,
+     0.0502
+    ],
+    [
+     0.7284,
+     0.0493
+    ],
+    [
+     0.7085,
+     0.0493
+    ],
+    [
+     0.685,
+     0.0492
+    ],
+    [
+     0.6599,
+     0.0491
+    ],
+    [
+     0.6434,
+     0.0496
+    ],
+    [
+     0.6113,
+     0.0493
+    ],
+    [
+     0.5792,
+     0.0489
+    ],
+    [
+     0.5392,
+     0.0481
+    ],
+    [
+     0.5067,
+     0.0479
+    ],
+    [
+     0.4753,
+     0.0482
+    ],
+    [
+     0.44,
+     0.0487
+    ],
+    [
+     0.4001,
+     0.0488
+    ],
+    [
+     0.3578,
+     0.0496
+    ],
+    [
+     0.3178,
+     0.051
+    ],
+    [
+     0.2567,
+     0.0523
+    ],
+    [
+     0.1838,
+     0.0526
+    ],
+    [
+     0.0842,
+     0.0461
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  "prevalence": {
+   "pr_auc": 0.0594,
+   "roc_auc": 0.5,
+   "brier": 0.0559
+  }
+ },
+ "references_using_excluded_columns": {
+  "moid_only": {
+   "score": "-MOID",
+   "pr_auc": 0.0771,
+   "roc_auc": 0.6627
+  },
+  "h_only": {
+   "score": "-H",
+   "pr_auc": 0.1926,
+   "roc_auc": 0.8732
+  },
+  "n": 42964
+ },
+ "diagnostics": {
+  "orbit_half": {
+   "description": "Among H <= 22 objects (size criterion already met), PHA <=> MOID <= 0.05. This isolates how well orbital elements recover the close-approach geometry.",
+   "n": 11769,
+   "prevalence": 0.2141,
+   "pr_auc": 0.5357,
+   "roc_auc": 0.8439
+  },
+  "size_half": {
+   "description": "Objects with MOID <= 0.05 AU that are NOT PHAs only because H > 22 (too small). Orbital elements cannot see size, so this part of the label is invisible to the model except through survey selection effects.",
+   "n_low_moid": 23335,
+   "n_low_moid_too_faint": 20798,
+   "share_low_moid_too_faint": 0.8913,
+   "mean_p_low_moid_pha": 0.1561,
+   "mean_p_low_moid_too_faint": 0.069
+  },
+  "calibration_bins": [
+   {
+    "bin": [
+     0,
+     0.02
+    ],
+    "n": 18022,
+    "mean_p": 0.0046,
+    "observed_rate": 0.0059
+   },
+   {
+    "bin": [
+     0.02,
+     0.05
+    ],
+    "n": 8330,
+    "mean_p": 0.0336,
+    "observed_rate": 0.0348
+   },
+   {
+    "bin": [
+     0.05,
+     0.1
+    ],
+    "n": 8069,
+    "mean_p": 0.0721,
+    "observed_rate": 0.0699
+   },
+   {
+    "bin": [
+     0.1,
+     0.2
+    ],
+    "n": 6111,
+    "mean_p": 0.1392,
+    "observed_rate": 0.1409
+   },
+   {
+    "bin": [
+     0.2,
+     0.35
+    ],
+    "n": 2017,
+    "mean_p": 0.2535,
+    "observed_rate": 0.2851
+   },
+   {
+    "bin": [
+     0.35,
+     0.5
+    ],
+    "n": 342,
+    "mean_p": 0.4046,
+    "observed_rate": 0.3392
+   },
+   {
+    "bin": [
+     0.5,
+     0.7
+    ],
+    "n": 62,
+    "mean_p": 0.5624,
+    "observed_rate": 0.4839
+   },
+   {
+    "bin": [
+     0.7,
+     1.0
+    ],
+    "n": 13,
+    "mean_p": 0.7739,
+    "observed_rate": 0.6923
+   }
+  ]
+ },
+ "permutation_importance_fold4": [
+  {
+   "feature": "q",
+   "drop_in_pr_auc": 0.1669
+  },
+  {
+   "feature": "i",
+   "drop_in_pr_auc": 0.1045
+  },
+  {
+   "feature": "w",
+   "drop_in_pr_auc": 0.0941
+  },
+  {
+   "feature": "e",
+   "drop_in_pr_auc": 0.0807
+  },
+  {
+   "feature": "om",
+   "drop_in_pr_auc": 0.0129
+  },
+  {
+   "feature": "a",
+   "drop_in_pr_auc": 0.0105
+  },
+  {
+   "feature": "ad",
+   "drop_in_pr_auc": 0.0038
+  }
+ ],
+ "threat_thresholds": {
+  "rule": "high: OOF precision >= 0.5; medium: OOF recall >= 0.9",
+  "high": {
+   "threshold": 0.466,
+   "precision": 0.5047,
+   "recall": 0.0212,
+   "share_of_neas_flagged": 0.0025
+  },
+  "medium_or_high": {
+   "threshold": 0.035,
+   "precision": 0.1137,
+   "recall": 0.9001,
+   "share_of_neas_flagged": 0.4703
+  }
+ },
+ "final_model": {
+  "n_trees": 105,
+  "n_nodes": 6405,
+  "fit_seconds": 0.7,
+  "export_max_abs_error": 0.0
+ }
+}

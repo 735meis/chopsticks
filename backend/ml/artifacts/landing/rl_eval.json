@@ -1,0 +1,946 @@
+{
+ "controller": "rl",
+ "catch_limits": {
+  "x": 3.0,
+  "vx": 2.0,
+  "vy": 3.0,
+  "theta": 6.0,
+  "omega": 0.15,
+  "units": "m, m/s, m/s (max descent), deg, rad/s"
+ },
+ "lab_ranges": {
+  "wind": [
+   -20.0,
+   20.0
+  ],
+  "mass_factor": [
+   0.8,
+   1.3
+  ],
+  "x_offset": [
+   -80.0,
+   80.0
+  ]
+ },
+ "seeds": {
+  "eval_base": 20260000,
+  "note": "disjoint from PID tuning (777..) and validation (31000..) seeds"
+ },
+ "nominal": {
+  "episodes": 50,
+  "success_rate": 1.0,
+  "success_ci95": [
+   0.9286,
+   1.0
+  ],
+  "outcomes": {
+   "caught": 50
+  },
+  "catch_violations": {},
+  "fuel_used_kg_mean": 19732.7,
+  "time_s_mean": 21.87,
+  "caught": {
+   "abs_x_m_mean": 0.485,
+   "abs_x_m_p95": 0.938,
+   "vy_ms_mean": -1.919,
+   "abs_vx_ms_mean": 0.135,
+   "abs_theta_deg_mean": 0.21,
+   "fuel_used_kg_mean": 19732.7,
+   "rcs_firings_mean": 23.0
+  }
+ },
+ "lab_grid": {
+  "seeds_per_cell": 4,
+  "episodes": 300,
+  "success_rate": 0.9267,
+  "success_ci95": [
+   0.8915,
+   0.9511
+  ],
+  "outcomes": {
+   "caught": 278,
+   "missed_catch": 12,
+   "tower_collision": 10
+  },
+  "catch_violations": {
+   "x": 10,
+   "theta": 2,
+   "vy": 1
+  },
+  "fuel_used_kg_mean": 22042.8,
+  "time_s_mean": 23.51,
+  "caught": {
+   "abs_x_m_mean": 0.701,
+   "abs_x_m_p95": 1.836,
+   "vy_ms_mean": -1.963,
+   "abs_vx_ms_mean": 0.314,
+   "abs_theta_deg_mean": 1.59,
+   "fuel_used_kg_mean": 22023.3,
+   "rcs_firings_mean": 181.7
+  },
+  "cells": [
+   {
+    "wind": -20.0,
+    "mass_factor": 0.8,
+    "x_offset": -80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 0.8,
+    "x_offset": -40.0,
+    "success_rate": 0.75,
+    "outcomes": {
+     "caught": 3,
+     "missed_catch": 1
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 0.8,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 0.8,
+    "x_offset": 40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 0.8,
+    "x_offset": 80.0,
+    "success_rate": 0.75,
+    "outcomes": {
+     "caught": 3,
+     "missed_catch": 1
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 1.05,
+    "x_offset": -80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 1.05,
+    "x_offset": -40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 1.05,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 1.05,
+    "x_offset": 40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 1.05,
+    "x_offset": 80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 1.3,
+    "x_offset": -80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 1.3,
+    "x_offset": -40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 1.3,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 1.3,
+    "x_offset": 40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -20.0,
+    "mass_factor": 1.3,
+    "x_offset": 80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 0.8,
+    "x_offset": -80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 0.8,
+    "x_offset": -40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 0.8,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 0.8,
+    "x_offset": 40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 0.8,
+    "x_offset": 80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 1.05,
+    "x_offset": -80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 1.05,
+    "x_offset": -40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 1.05,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 1.05,
+    "x_offset": 40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 1.05,
+    "x_offset": 80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 1.3,
+    "x_offset": -80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 1.3,
+    "x_offset": -40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 1.3,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 1.3,
+    "x_offset": 40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": -10.0,
+    "mass_factor": 1.3,
+    "x_offset": 80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 0.8,
+    "x_offset": -80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 0.8,
+    "x_offset": -40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 0.8,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 0.8,
+    "x_offset": 40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 0.8,
+    "x_offset": 80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 1.05,
+    "x_offset": -80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 1.05,
+    "x_offset": -40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 1.05,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 1.05,
+    "x_offset": 40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 1.05,
+    "x_offset": 80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 1.3,
+    "x_offset": -80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 1.3,
+    "x_offset": -40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 1.3,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 1.3,
+    "x_offset": 40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 0.0,
+    "mass_factor": 1.3,
+    "x_offset": 80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 0.8,
+    "x_offset": -80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 0.8,
+    "x_offset": -40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 0.8,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 0.8,
+    "x_offset": 40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 0.8,
+    "x_offset": 80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 1.05,
+    "x_offset": -80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 1.05,
+    "x_offset": -40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 1.05,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 1.05,
+    "x_offset": 40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 1.05,
+    "x_offset": 80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 1.3,
+    "x_offset": -80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 1.3,
+    "x_offset": -40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 1.3,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 1.3,
+    "x_offset": 40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 10.0,
+    "mass_factor": 1.3,
+    "x_offset": 80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 0.8,
+    "x_offset": -80.0,
+    "success_rate": 0.25,
+    "outcomes": {
+     "tower_collision": 1,
+     "missed_catch": 2,
+     "caught": 1
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 0.8,
+    "x_offset": -40.0,
+    "success_rate": 0.75,
+    "outcomes": {
+     "caught": 3,
+     "tower_collision": 1
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 0.8,
+    "x_offset": 0.0,
+    "success_rate": 0.75,
+    "outcomes": {
+     "caught": 3,
+     "tower_collision": 1
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 0.8,
+    "x_offset": 40.0,
+    "success_rate": 0.5,
+    "outcomes": {
+     "caught": 2,
+     "missed_catch": 1,
+     "tower_collision": 1
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 0.8,
+    "x_offset": 80.0,
+    "success_rate": 0.25,
+    "outcomes": {
+     "tower_collision": 2,
+     "missed_catch": 1,
+     "caught": 1
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 1.05,
+    "x_offset": -80.0,
+    "success_rate": 0.75,
+    "outcomes": {
+     "caught": 3,
+     "missed_catch": 1
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 1.05,
+    "x_offset": -40.0,
+    "success_rate": 0.75,
+    "outcomes": {
+     "caught": 3,
+     "tower_collision": 1
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 1.05,
+    "x_offset": 0.0,
+    "success_rate": 0.25,
+    "outcomes": {
+     "tower_collision": 2,
+     "missed_catch": 1,
+     "caught": 1
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 1.05,
+    "x_offset": 40.0,
+    "success_rate": 0.75,
+    "outcomes": {
+     "caught": 3,
+     "tower_collision": 1
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 1.05,
+    "x_offset": 80.0,
+    "success_rate": 0.75,
+    "outcomes": {
+     "caught": 3,
+     "missed_catch": 1
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 1.3,
+    "x_offset": -80.0,
+    "success_rate": 0.75,
+    "outcomes": {
+     "caught": 3,
+     "missed_catch": 1
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 1.3,
+    "x_offset": -40.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 1.3,
+    "x_offset": 0.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 1.3,
+    "x_offset": 40.0,
+    "success_rate": 0.5,
+    "outcomes": {
+     "caught": 2,
+     "missed_catch": 2
+    }
+   },
+   {
+    "wind": 20.0,
+    "mass_factor": 1.3,
+    "x_offset": 80.0,
+    "success_rate": 1.0,
+    "outcomes": {
+     "caught": 4
+    }
+   }
+  ]
+ },
+ "randomized": {
+  "episodes": 1000,
+  "success_rate": 0.992,
+  "success_ci95": [
+   0.9843,
+   0.9959
+  ],
+  "outcomes": {
+   "caught": 992,
+   "missed_catch": 6,
+   "tower_collision": 2
+  },
+  "catch_violations": {
+   "x": 5,
+   "theta": 2
+  },
+  "fuel_used_kg_mean": 21318.2,
+  "time_s_mean": 22.73,
+  "caught": {
+   "abs_x_m_mean": 0.639,
+   "abs_x_m_p95": 1.505,
+   "vy_ms_mean": -1.965,
+   "abs_vx_ms_mean": 0.233,
+   "abs_theta_deg_mean": 1.23,
+   "fuel_used_kg_mean": 21307.1,
+   "rcs_firings_mean": 145.0
+  },
+  "by_wind": [
+   {
+    "range": [
+     -20,
+     -10
+    ],
+    "episodes": 241,
+    "success_rate": 0.992
+   },
+   {
+    "range": [
+     -10,
+     -3
+    ],
+    "episodes": 183,
+    "success_rate": 1.0
+   },
+   {
+    "range": [
+     -3,
+     3
+    ],
+    "episodes": 146,
+    "success_rate": 1.0
+   },
+   {
+    "range": [
+     3,
+     10
+    ],
+    "episodes": 171,
+    "success_rate": 1.0
+   },
+   {
+    "range": [
+     10,
+     20
+    ],
+    "episodes": 259,
+    "success_rate": 0.977
+   }
+  ],
+  "by_x_offset": [
+   {
+    "range": [
+     -80,
+     -40
+    ],
+    "episodes": 252,
+    "success_rate": 0.992
+   },
+   {
+    "range": [
+     -40,
+     -10
+    ],
+    "episodes": 159,
+    "success_rate": 0.987
+   },
+   {
+    "range": [
+     -10,
+     10
+    ],
+    "episodes": 141,
+    "success_rate": 0.993
+   },
+   {
+    "range": [
+     10,
+     40
+    ],
+    "episodes": 195,
+    "success_rate": 1.0
+   },
+   {
+    "range": [
+     40,
+     80
+    ],
+    "episodes": 253,
+    "success_rate": 0.988
+   }
+  ],
+  "by_mass_factor": [
+   {
+    "range": [
+     0.8,
+     0.95
+    ],
+    "episodes": 312,
+    "success_rate": 0.987
+   },
+   {
+    "range": [
+     0.95,
+     1.1
+    ],
+    "episodes": 301,
+    "success_rate": 0.993
+   },
+   {
+    "range": [
+     1.1,
+     1.3
+    ],
+    "episodes": 387,
+    "success_rate": 0.995
+   }
+  ]
+ },
+ "no_rcs": {
+  "episodes": 1000,
+  "success_rate": 0.831,
+  "success_ci95": [
+   0.8065,
+   0.853
+  ],
+  "outcomes": {
+   "caught": 831,
+   "tower_collision": 99,
+   "missed_catch": 62,
+   "timeout": 8
+  },
+  "catch_violations": {
+   "x": 60,
+   "theta": 4,
+   "vx": 2
+  },
+  "fuel_used_kg_mean": 21210.4,
+  "time_s_mean": 22.98,
+  "caught": {
+   "abs_x_m_mean": 0.783,
+   "abs_x_m_p95": 2.255,
+   "vy_ms_mean": -1.983,
+   "abs_vx_ms_mean": 0.337,
+   "abs_theta_deg_mean": 1.182,
+   "fuel_used_kg_mean": 21447.0,
+   "rcs_firings_mean": 0.0
+  }
+ },
+ "wall_time_s": 10.0
+}

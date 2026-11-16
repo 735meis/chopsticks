@@ -1,0 +1,8 @@
+# Offline training only. Not needed to serve the API.
+-r requirements.txt
+gymnasium>=0.29.0
+stable-baselines3>=2.3.0
+torch>=2.2.0
+pandas>=2.0.0
+pytest>=8.0.0
+httpx>=0.27.0

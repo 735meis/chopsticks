@@ -1,0 +1,4 @@
+# Optional: send one thruster QUBO to real IBM quantum hardware (python -m quantum.ibm_hardware).
+# Not needed to serve the API or to train.
+-r requirements.txt
+qiskit-ibm-runtime>=0.40,<1
