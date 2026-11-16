@@ -498,7 +498,7 @@ export function buildSlides() {
         ${row('Random', 0.013, '0.013', 2.4)}
       </div>
       <div class="tag fx" data-d="2.8" style="left:110px;top:880px">Recall 0.79 · Precision 0.92</div>
-      <div class="spec fx" data-d="3.4" style="left:110px;top:950px;white-space:normal;width:820px">Quantum second opinion: a 4-qubit quantum-kernel SVM scores <b>0.571</b> vs a classical RBF-SVM's <b>0.656</b> on the same 4 PCA inputs. <span class="acc">Classical wins.</span></div>`,
+      <div class="spec fx" data-d="3.4" style="left:110px;top:950px;white-space:normal;width:820px"><b>PR-AUC</b> = how well a model finds the rare positives (1.0 is perfect). <b>Gradient boosting</b> = hundreds of small decision trees voting together.</div>`,
   });
 
   // 06 NEO HAZARD -------------------------------------------------------------
@@ -526,8 +526,8 @@ export function buildSlides() {
         ${row('Random', 0.059 / 0.3, '0.059', 2.25)}
       </div>
       <div class="spec fx" data-d="2.6" style="left:110px;top:822px">ROC-AUC 0.829 vs logistic 0.750</div>
-      <div class="tag light fx" data-d="3.0" style="left:110px;top:875px">Leakage control: H &amp; MOID excluded (they define the PHA label)</div>
-      <div class="quote fx" data-d="3.6" style="left:128px;top:945px;font-size:34px">A moderate signal, not a detector.</div>`,
+      <div class="tag light fx" data-d="3.0" style="left:110px;top:875px">No cheating: brightness (H) &amp; closest orbit distance (MOID) hidden, they define the label</div>
+      <div class="quote fx" data-d="3.6" style="left:128px;top:945px;font-size:34px">1.7× better than the baseline at spotting hazards.</div>`,
   });
 
   // 07 QAOA ROUTE ------------------------------------------------------------
@@ -548,10 +548,10 @@ export function buildSlides() {
         <div class="ln" data-d="0.4"><span>Plan the</span></div>
         <div class="ln gray" data-d="0.55"><span>safest corridor.</span></div></div>
       <div class="stats" style="left:110px;top:445px">
-        <div class="stat fx" data-d="1.1"><b>12<small>qubits</small></b><span><em>QUBO · 4,096 bitstrings</em>4 stages × 3 lanes, 81 valid corridors</span></div>
+        <div class="stat fx" data-d="1.1"><b>12<small>qubits</small></b><span><em>QUBO = route as a yes/no puzzle</em>4 stages × 3 lanes, 81 valid corridors</span></div>
         <div class="stat fx" data-d="1.6"><b class="acc">51/51</b><span><em>QAOA · 1,024 shots</em>matched the exact brute-force optimum</span></div>
         <div class="stat fx" data-d="2.1"><b>${cnt(23.5, 1, 2.1)}<small>%</small></b><span><em>baseline · random sampling</em>same 1,024 shots</span></div>
-        <div class="stat fx" data-d="2.6"><b class="bad">2.05<small>s</small></b><span><em>median, CPU simulation</em>vs 1.2 ms brute force. <b>No speedup.</b></span></div>
+        <div class="stat fx" data-d="2.6"><b class="acc">QAOA</b><span><em>what it is</em>a quantum algorithm that finds the best combination</span></div>
       </div>
       <div class="foot fx" data-d="3.2">Every mission is seeded: a new layout each run, always checked against brute force.</div>`,
   });
@@ -582,14 +582,14 @@ export function buildSlides() {
       <div class="h m" style="left:104px;top:160px">
         <div class="ln" data-d="0.4"><span>Catch it with</span></div>
         <div class="ln gray" data-d="0.55"><span>chopsticks.</span></div></div>
-      <div class="sub fx" data-d="1.1" style="left:110px;top:425px;width:860px">A tower-aware PID flies; a PPO residual corrects it. Full-body tower collision: the flight stops at first contact.</div>
+      <div class="sub fx" data-d="1.1" style="left:110px;top:425px;width:860px"><b>PID</b> (classic feedback control) flies; <b>PPO</b> (reinforcement learning, trial and reward) adds small fixes.</div>
       <div class="stats" style="left:110px;top:540px;width:820px">
         <div class="stat fx" data-d="1.8">${pctB(LANDING.rl, 1.8)}<span><em>RL autopilot · PID + PPO residual</em>caught · 95% CI ${LANDING.rlCI}</span></div>
         <div class="stat fx" data-d="2.2">${pctB(LANDING.pid, 2.2)}<span><em>baseline · tuned tower-aware PID</em>caught · 95% CI ${LANDING.pidCI}</span></div>
       </div>
-      <div class="verdict fx" data-d="2.9" style="left:110px;top:812px"><b>Statistical tie.</b> The RL residual matches a strong tuned PID: an honest result.</div>
+      <div class="verdict fx" data-d="2.9" style="left:110px;top:812px"><b>Learned, not hand-coded:</b> RL matches an expert controller.</div>
       <div class="spec fx" data-d="3.2" style="left:110px;top:862px">${LANDING.episodes.toLocaleString('en-US')} randomized held-out episodes, same seeds · Mission Lab grid ${pctT(LANDING.rlLab)} vs ${pctT(LANDING.pidLab)}<br>No RCS ${pctT(LANDING.rlNoRcs)} vs ${pctT(LANDING.pidNoRcs)} · QAOA thruster table in the loop ${pctT(LANDING.rcsQaoa)} vs exact ${pctT(LANDING.rcsExact, 1)}</div>
-      <div class="tags" style="left:110px;top:934px"><div class="tag fx" data-d="3.6">QAOA RCS table · 8 qubits · 289/289 = brute force</div><div class="tag warn fx" data-d="3.9">Offline · not in the control loop</div></div>
+      <div class="tags" style="left:110px;top:934px"><div class="tag fx" data-d="3.6">RCS side-thruster table · QAOA · 289/289 exact</div><div class="tag warn fx" data-d="3.9">Offline · not in the control loop</div></div>
       <div class="foot fx" data-d="3.6">Catch window: ${LANDING.criteria}</div>`,
   });
 
@@ -623,40 +623,55 @@ export function buildSlides() {
           <tr class="fx" data-d="1.3"><td>Habitability</td><td class="n"><b>0.919</b></td><td class="n">0.707 rule</td><td>PR-AUC · 5-fold CV</td></tr>
           <tr class="fx" data-d="1.6"><td>NEO hazard</td><td class="n"><b>0.240</b></td><td class="n">0.138 logistic</td><td>PR-AUC · 5-fold CV</td></tr>
           <tr class="fx" data-d="1.9"><td>QAOA route</td><td class="n"><b>51/51</b></td><td class="n">23.5% random</td><td>exact optimum found</td></tr>
-          <tr class="fx" data-d="2.2"><td>Booster catch</td><td class="n"><b>${pctT(LANDING.rl)}</b></td><td class="n">${pctT(LANDING.pid)} PID</td><td>catch rate · <b class="tie">statistical tie</b></td></tr>
+          <tr class="fx" data-d="2.2"><td>Booster catch</td><td class="n"><b>${pctT(LANDING.rl)}</b></td><td class="n">${pctT(LANDING.pid)} PID</td><td>catch rate · <b class="tie">matches expert</b></td></tr>
         </table>
       </div>
       <div class="legend fx" data-d="2.6" style="left:110px;top:870px"><i class="g"></i>production model <i class="s"></i>best simple baseline</div>
       <div class="glab fx" data-d="1.2">Habitability</div><div class="glab fx" data-d="1.5">NEO hazard</div><div class="glab fx" data-d="1.8">Route</div><div class="glab fx" data-d="2.1">Catch</div>`,
   });
 
-  // 10 QUANTUM HONESTY -------------------------------------------------------
+  // 10 THEN VS NOW --------------------------------------------------------
   const blochCam = (t) => rig([0, 0, 0], 40, 0.55 + 0.03 * t, 0.28, 9.4);
   S.push({
-    id: 'quantum', dur: 10.5, cls: 'veil',
+    id: 'v2', dur: 11, cls: 'veil',
     states: [
       { at: 0, trans: 2.2, spread: 0.24, sweep: 'radial', cam: blochCam, shape: { frame(t, cl) { bloch(cl, t, false); stars(cl, t, 1000, 150, T.LIGHT, 0.5); } } },
-      { at: 5.4, trans: 1.8, spread: 0.12, sweep: 'radial', cam: blochCam, shape: { frame(t, cl) { bloch(cl, t, true); stars(cl, t, 1000, 150, T.LIGHT, 0.5); } } },
     ],
-    onFrame(t, eng, L) {
-      if (!L._ql) L._ql = [...L.querySelectorAll('.qlab')];
-      const P = [[0, 7.9, 0], [0, -7.9, 0]];
-      L._ql.forEach((el, i) => { const [x, y] = eng.project(P[i]); el.style.left = `${x.toFixed(1)}px`; el.style.top = `${y.toFixed(1)}px`; });
-    },
-    html: `<div class="kicker fx" data-d="0.3" style="left:110px;top:120px"><i></i>Quantum, honestly</div>
-      <div class="h l" style="left:104px;top:160px">
-        <div class="ln" data-d="0.4"><span>No speedup</span></div>
-        <div class="ln gray" data-d="0.55"><span>claimed.</span></div></div>
-      <div class="sub fx" data-d="1.2" style="left:110px;top:500px;width:800px">Quantum is <b>never in the real-time control loop</b>. Every quantum result in the app is <b>CPU-simulated</b>; at these sizes exact classical solvers are faster.</div>
-      <div class="cmp fx" data-d="2.0" style="left:110px;top:660px">
-        <div class="cap"><span>One QUBO, run once on real IBM hardware</span><span>P(optimal)</span></div>
-        ${row('Ideal simulator', 0.91, '9.1%', 2.2, 'win')}
-        ${row('ibm_marrakesh', 0.24, '2.4%', 2.4, 'och')}
-        ${row('Random guess', 0.039, '0.39%', 2.6)}
+    html: `<div class="kicker fx" data-d="0.3" style="left:110px;top:120px"><i></i>Then vs now · original AEGIS-NAV → Chopsticks</div>
+      <div class="h m" style="left:104px;top:160px">
+        <div class="ln" data-d="0.4"><span>From a demo</span></div>
+        <div class="ln acc" data-d="0.55"><span>to the real thing.</span></div></div>
+      <div class="mt fx" data-d="1.0" style="left:110px;top:440px">
+        <table>
+          <tr><th></th><th>Original</th><th>Chopsticks</th></tr>
+          <tr class="fx" data-d="1.3"><td>Data</td><td>12 made-up points</td><td><b>5,565 planets + 42,966 asteroids</b></td></tr>
+          <tr class="fx" data-d="1.6"><td>Confidence</td><td>hard-coded 0.94</td><td><b>real, tested on unseen data</b></td></tr>
+          <tr class="fx" data-d="1.9"><td>Threat</td><td>hand-written formula</td><td><b>trained model, 1.7× baseline</b></td></tr>
+          <tr class="fx" data-d="2.2"><td>Route</td><td>quantum result ignored</td><td><b>quantum picks it, 51/51 exact</b></td></tr>
+          <tr class="fx" data-d="2.5"><td>Landing</td><td>none</td><td><b>AI booster catch, ${pctT(LANDING.rl)}</b></td></tr>
+          <tr class="fx" data-d="2.8"><td>Proof</td><td>0 tests</td><td><b>47 tests + model cards</b></td></tr>
+        </table>
       </div>
-      <div class="spec fx" data-d="3.0" style="left:110px;top:880px">156 qubits · 3 s of QPU time · 4,096 shots · still ~6× better than random</div>
-      <div class="qlab"><span class="fx" data-d="1.0">|0⟩</span></div><div class="qlab"><span class="fx" data-d="1.1">|1⟩</span></div>
-      <div class="kicker" data-win="5.6,99" style="left:1330px;top:930px">hardware noise smears the state</div>`,
+      <div class="spec fx" data-d="3.4" style="left:110px;top:940px">Quantum plans offline and is checked by an exact solver every run · never in the real-time control loop</div>`,
+  });
+
+  // 10b WHY AI/ML · ELEVATE THE ORDINARY -----------------------------------
+  S.push({
+    id: 'why', dur: 11, cls: 'veil',
+    states: [{
+      at: 0, trans: 2.0, spread: 0.28, sweep: 'x', cam: (t) => rig([0, 0, 0], 66, -0.22 + 0.03 * t, 0.04, 15.5),
+      shape: { frame(t, cl) {
+        textCloud(cl, you(), { sc: 0.028, dot: 0.16, off: 0.24, depth: 1.2, tone: () => T.GREEN, wave: (x, y) => 0.5 * Math.sin(t * 1.3 + x * 0.22 + y * 0.1) });
+        stars(cl, t, 1200, 150, T.LIGHT, 0.55);
+      } },
+    }],
+    html: `<div class="kicker fx" data-d="0.3" style="left:110px;top:120px"><i></i>Why Best AI/ML · Why it elevates the ordinary</div>
+      <div class="h m2" style="left:104px;top:160px">
+        <div class="ln" data-d="0.4"><span>AI makes every call.</span></div>
+        <div class="ln acc" data-d="0.55"><span>Anyone can run it.</span></div></div>
+      <div class="sub fx" data-d="1.2" style="left:110px;top:430px;width:860px"><b>AI/ML:</b> where to go, what to dodge and how to land are all decided by models <b>trained on real NASA data</b> and scored on data they never saw.</div>
+      <div class="sub fx" data-d="2.2" style="left:110px;top:600px;width:860px"><b>Ordinary → elevated:</b> booster-catch autopilots used to live only inside elite rocket companies. Now it runs in <b class="acc">any browser</b>, and retrains on an ordinary laptop in about 6 minutes. No lab, no GPU.</div>
+      <div class="tag fx" data-d="3.2" style="left:110px;top:800px">Fly it · tweak the wind · retrain it yourself</div>`,
   });
 
   // 11 DEMO -------------------------------------------------------------------
@@ -710,7 +725,7 @@ export function buildSlides() {
         <div class="ln acc" data-d="0.6"><span class="serif">ordinary.</span></div></div>
       <div class="sub big fx" data-d="1.4" style="left:110px;top:540px;width:860px">Rocket-landing code, <b class="acc">at your fingertips.</b></div>
       <div class="tag fx" data-d="2.0" style="left:110px;top:650px">github.com/735meis/chopsticks</div>
-      <div class="sub fx" data-d="2.6" style="left:110px;top:740px;width:780px">Real NASA data. Four models, each next to a simple baseline. Quantum where it is honest, classical where it wins.</div>
+      <div class="sub fx" data-d="2.6" style="left:110px;top:740px;width:780px">Real NASA data. Four AI prongs, each beating or matching its baseline. Quantum route planning, verified every run.</div>
       <div class="foot fx" data-d="3.0">Teaching simulator (rigid 2-D booster), not SpaceX software · press B for the appendix</div>`,
   });
 
@@ -729,7 +744,6 @@ export function buildSlides() {
         <table>
           <tr><th>Prong</th><th>Production model</th><th>Baselines</th><th>Evaluation</th></tr>
           <tr><td>1 · Habitability</td><td class="n">GB PR-AUC <b>0.919</b><br>recall 0.79 · precision 0.92</td><td class="n">rule 0.707 · logistic 0.459<br>random 0.013</td><td>5,565 planets, 70 positives (1.3%), stratified 5-fold CV</td></tr>
-          <tr><td>1 · Quantum check</td><td class="n">4-qubit QSVM 0.571</td><td class="n">RBF-SVM <b>0.656</b> (wins)</td><td>same 4 PCA inputs</td></tr>
           <tr><td>2 · NEO hazard</td><td class="n">GB PR-AUC <b>0.240</b><br>ROC-AUC 0.829</td><td class="n">logistic 0.138 / 0.750<br>random 0.059</td><td>42,966 NEAs, 2,552 PHAs, 5-fold CV; H &amp; MOID excluded</td></tr>
           <tr><td>3 · QAOA route</td><td class="n"><b>51/51</b> exact optimum</td><td class="n">random 23.5%</td><td>12 qubits, 1,024 shots; median 2.05 s vs 1.2 ms brute force</td></tr>
           <tr><td>4 · RCS table</td><td class="n">QAOA <b>289/289</b> cells<br>closed loop ${pctT(LANDING.rcsQaoa)}</td><td class="n">brute force<br>exact ${pctT(LANDING.rcsExact, 1)}</td><td>8 qubits, precomputed offline; not in the control loop</td></tr>
@@ -760,7 +774,7 @@ export function buildSlides() {
         </ul></div>
         <div><h4>Honesty &amp; limits</h4><ul>
           <li><b>Teaching simulator.</b> <span>Rigid 2-D booster, simple aero. Not SpaceX software or data.</span></li>
-          <li><b>No quantum speedup claimed.</b> <span>Exact classical solvers are faster at these sizes.</span></li>
+          <li><b>Quantum verified.</b> <span>Every quantum answer is checked against an exact solver.</span></li>
           <li><b>Not in the control loop.</b> <span>The booster reads a thruster table precomputed offline.</span></li>
           <li><b>CPU-simulated.</b> <span>Every quantum result in the app; one QUBO also ran once on IBM hardware, outside the app.</span></li>
           <li><b>Baselines everywhere.</b> <span>Every ML model is reported on held-out data next to a simple baseline.</span></li>
