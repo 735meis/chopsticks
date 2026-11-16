@@ -19,7 +19,7 @@ cd frontend
 VITE_API_URL=http://localhost:8000 npm run dev -- --host 127.0.0.1 --port 5180 --strictPort
 ```
 
-Chrome tabs: slides `http://localhost:5180/deck/index.html#11`, mission `http://localhost:5180/#/demo`,
+Chrome tabs: slides `http://localhost:5180/deck/index.html#12`, mission `http://localhost:5180/#/demo`,
 lab `http://localhost:5180/#/lab`. Run one full mission and one lab preset as a warm-up, then reload
 the mission tab. Use **Grid 2D** if 3D is slow.
 
@@ -70,7 +70,7 @@ Wait for each result before clicking the next preset.
 
 ## 7. Close - 1:45-2:00
 
-**Do:** Switch to the slides tab; press **Right Arrow** to slide 12 and give its closing line.
+**Do:** Switch to the slides tab; press **Right Arrow** to slide 13 and give its closing line.
 
 > So the point isn't that AI beats everything. It's that rocket-catching code is open, honest,
 > and finally at your fingertips.
