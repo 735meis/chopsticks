@@ -1,58 +1,93 @@
 # Slideshow presenter script (1 minute)
 
-About 150 spoken words: 55 seconds before the live demo, 5 seconds after it.
-The live demo is a separate 2 minutes ([LIVE_DEMO_SCRIPT.md](./LIVE_DEMO_SCRIPT.md)), so the whole talk runs 3 minutes.
+About 200 spoken words, which is 1 minute at a fast pace. Every line matches what is on that slide.
+Open `http://localhost:5180/deck/index.html#1`. **Home** resets, **F** is fullscreen, **Right Arrow** advances,
+**A** toggles autoplay (keep it off), and **B** opens the appendix for questions.
+Advance on the last word of each line. If you run the live demo, it goes between slides 11 and 12
+([LIVE_DEMO_SCRIPT.md](./LIVE_DEMO_SCRIPT.md)).
 
-Open `http://localhost:5180/deck/index.html#1`. Press **Home** to reset, **F** for fullscreen,
-and **Right Arrow** to advance. Keep autoplay off (**A** toggles it). **B** opens the appendix for questions.
-Advance on the last word of each line; some slides only get a beat.
+## 1. Title - 0:00
 
-## 1. Chopsticks - 0:00
+**On screen:** "CHOPSTICKS" in huge type, with "Self-landing rocket code. At anyone's fingertips."
 
-> Until now, only elite aerospace teams had code that lands rockets by themselves.
-> Chopsticks puts that code at anyone's fingertips.
+> Bay Valley Hacks, Elevate the Ordinary. This is Chopsticks: self-landing rocket code, at anyone's fingertips.
 
-## 2-3. Problem and pitch - 0:07
+## 2. The problem - 0:05
 
-> An open teaching simulator: change the wind, fly the booster, and see where every model fails.
+**On screen:** "Up until now, only the elite had this code."
 
-## 4. Four prongs - 0:14
+> Up until now, only the elite, the cream of the crop, had code that makes rockets land themselves:
+> closed code, costly tools, years of expertise.
 
-> Four prongs: where to go, what's dangerous, which route, and how to catch the booster.
+## 3. The pitch - 0:12
 
-## 5-6. Habitability and hazard - 0:20
+**On screen:** "What if anyone had it at their fingertips?" "the elite · the cream of the crop" → "any ordinary person, with a laptop."
 
-> On real NASA data, our habitability model beats its baseline, 0.919 to 0.459 PR-AUC.
-> The asteroid model does too, without label leakage.
+> What if any ordinary person with a laptop had it? Chopsticks is a full mission brain, right in the browser.
 
-## 7. Route - 0:30
+## 4. The pipeline - 0:18
 
-> QAOA matched the exact route in 51 of 51 scenarios. Classical is faster; we claim agreement, not speedup.
+**On screen:** "Comms go dark. The ship decides." Four cards: Habitability, NEO hazard, Route, Booster catch.
 
-## 8. The catch - 0:37
+> Comms go dark, and the ship decides through four prongs: pick a world, dodge asteroids,
+> plan a route, catch the booster.
 
-> Our learned autopilot catches 99.2 percent of boosters; the PID controller gets 99.4.
-> That's a tie, and we say so. Quantum never runs in the control loop.
+## 5. Prong 1 · Habitability - 0:24
 
-## 9-10. Honest metrics and quantum - 0:47
+**On screen:** 5,565 exoplanets, 70 positives. Bars: gradient boosting 0.919, published rule 0.707, logistic 0.459, random 0.013.
 
-> Every number has a baseline, and our one IBM hardware run is labeled as an experiment.
+> Prong one ranks 5,565 real exoplanets: 0.919 PR-AUC, beating the published rule's 0.707.
+> Our quantum kernel loses to classical, and we say so.
 
-## 11. Hand-off - 0:53
+## 6. Prong 2 · NEO hazard - 0:31
 
-> Let's put it at your fingertips.
+**On screen:** 42,966 asteroids from JPL. PR-AUC bars. The note "H & MOID excluded" and "A moderate signal, not a detector."
 
-Switch to the demo tab and run [LIVE_DEMO_SCRIPT.md](./LIVE_DEMO_SCRIPT.md) (2:00). Come back and press **Right Arrow** once.
+> Prong two scores about 43,000 asteroids, with H and MOID, the inputs that define the label, excluded.
+> A moderate signal, not a detector.
 
-## 12. Close - 0:55 (after the demo)
+## 7. Prong 3 · QAOA route - 0:37
 
-> Real data, honest baselines, code you can run. Chopsticks: elevate the ordinary.
+**On screen:** "12 qubits", "51/51 matched the exact brute-force optimum", "2.05 s vs 1.2 ms brute force. No speedup."
+
+> Prong three: 12-qubit QAOA matched the exact optimum 51 of 51 times. Brute force is faster: no speedup.
+
+## 8. Prong 4 · Booster catch - 0:42
+
+**On screen:** "Catch it with chopsticks." RL 99.2% vs PID 99.4% with 95% confidence intervals, "Statistical tie."
+
+> Prong four: a PPO residual corrects a tower-aware PID. 99.2 versus 99.4 percent: a statistical tie.
+
+## 9. Honest metrics - 0:47
+
+**On screen:** A table with every model next to its best simple baseline.
+
+> Every model sits next to its baseline.
+
+## 10. Quantum, honestly - 0:49
+
+**On screen:** "No speedup claimed." "One QUBO, run once on real IBM hardware": P(optimal), still about 6x better than random.
+
+> Quantum never touches the control loop. One run on real IBM hardware was noisy, but beat random six to one.
+
+## 11. Try it - 0:54
+
+**On screen:** "Your turn at the controls." with the three site links and run commands.
+
+> Your turn at the controls.
+
+(Live demo here, if presenting.)
+
+## 12. Close - 0:56
+
+**On screen:** "Elevate the ordinary." The particle cloud forms "CHOP / STICKS" above github.com/735meis/chopsticks.
+
+> Real NASA data, honest baselines. Chopsticks: elevate the ordinary.
 
 ## Appendix prompts (questions only)
 
-**A1 - Full metrics:** "These are held-out results, not the single run you just saw.
-The Mission Lab grid is 92.7 percent RL versus 93.7 percent PID; neither controller wins everywhere."
+**A1 - Full metrics:** "These are held-out results. The Mission Lab grid is 92.7 percent RL versus 93.7 percent PID;
+neither controller wins everywhere."
 
-**A2 - Sources and limits:** "The planet and asteroid training data are real.
-The booster physics is a simplified 2D simulator; debris and demonstration blockers are simulated.
-The live quantum calculations use a CPU simulator."
+**A2 - Sources and limits:** "The planet and asteroid data are real. The booster physics is a simplified 2D simulator;
+debris and demo blockers are simulated. The live quantum calculations use a CPU simulator."

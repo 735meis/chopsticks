@@ -1,66 +1,81 @@
 # Website video script (2 minutes)
 
-About 330 spoken words: a brisk pace, roughly 165 words per minute. Website only: landing page, mission demo, Mission Lab.
+About 340 spoken words, which is 2:00 at a fast pace. Website only: landing page, mission demo, Mission Lab.
+Every line matches what is on screen at that moment.
+
 **Recording tips:** run one mission beforehand to warm up the API. Cut the NASA hazard wait (5-25 s) in editing.
-In Mission Lab, wait for each preset to finish before clicking the next one.
+In Mission Lab, keep seed 7 and wait for each preset to finish before clicking the next one.
 
-## 0:00-0:15 Landing page hero
+## 0:00-0:12 Hero
 
-**Screen:** Open `/#/`. Hold on the hero, then scroll slowly.
+**On screen:** `/#/`. Masthead "Once for the cream of the crop". Headline "Self-landing rocket code, at anyone's fingertips."
 
-> Until now, only elite aerospace teams had code that lands a rocket by itself. Chopsticks puts that code
-> at anyone's fingertips. It's named after the tower arms that catch a returning booster, and it all runs
-> in your browser, backed by real NASA data.
+> Up until now, only the elite, the cream of the crop of aerospace, had the code that makes a rocket land itself.
+> Chopsticks puts that code at anyone's fingertips: open source, running right in your browser.
 
-## 0:15-0:30 Measured results
+## 0:12-0:27 Plate I: the booster diagram
 
-**Screen:** Scroll through the results section.
+**On screen:** Hover the booster side-elevation drawing. Move the cursor over callouts 1 to 4.
 
-> Every number on this page is a held-out result shown next to a simple baseline.
-> When the simpler method wins or ties, we say so, right on the page.
+> Here's the booster. A reinforcement-learning autopilot sets the throttle and engine gimbal.
+> Eight side thrusters fire from a table that quantum optimization solved offline. To count as a catch,
+> it must land within three meters of the chopsticks, sinking under three meters per second,
+> tilted less than six degrees, through randomized wind.
 
-## 0:30-0:40 Start the mission
+## 0:27-0:40 § 01 The system
 
-**Screen:** Click **Full mission demo**, then **Simulate comms blackout**.
+**On screen:** Scroll to "Four prongs. One caught booster." and the four prong cards.
 
-> Let's fly a mission. A solar flare cuts our link to Earth, so the ship has to decide everything itself,
-> in four stages you can see across the top.
+> Four prongs make one mission: pick a habitable world, map asteroid threats, plan a safe route,
+> and catch the booster. Trained models make the decisions, and every quantum step is checked against an exact solver.
 
-## 0:40-0:55 Destination and hazards
+## 0:40-0:52 § 02 Results
 
-**Screen:** Point the cursor at **Destination**, then the **Threat matrix**.
+**On screen:** Scroll to "Measured, not promised." and the results cards.
 
-> Stage one: a gradient-boosting model ranks about five and a half thousand real exoplanets and picks a destination.
-> Stage two: it pulls today's near-Earth asteroids from NASA and scores each one. We removed brightness and
-> orbit distance, the two inputs that define "hazardous," so the model can't cheat.
+> Every result is measured on data the model never saw, next to a simple baseline.
+> Habitability scores 0.919, against 0.459 for logistic regression. And where classical wins,
+> like against our quantum-kernel SVM, the page says so.
 
-## 0:55-1:10 Route
+## 0:52-1:00 Start the mission
 
-**Screen:** Point at the route, then scroll to **Quantum vs. classical**.
+**On screen:** Click **Launch the demo**, then **Simulate comms blackout**. The four prong cards across the top start completing one by one.
 
-> Stage three: QAOA, a quantum optimization algorithm, picks a safe corridor, and an exact classical solver
-> checks every possible answer. They agree, the classical solver is faster at this size, and the panel says so.
-> Every run gets a new random layout.
+> Let's launch the demo and hit Simulate Comms Blackout. A solar flare cuts the link to Earth,
+> so the ship has to decide everything on its own.
 
-## 1:10-1:25 Booster catch
+## 1:00-1:12 Destination and threats
 
-**Screen:** Let the catch animation play. Show the outcome card.
+**On screen:** The **Destination** card shows the chosen planet and its confidence. The **Threat matrix** fills with high, medium and low counts.
 
-> Stage four: the booster returns to the tower. A neural network trained with reinforcement learning corrects a
-> classical PID controller. Side thrusters use a table computed offline, so quantum never runs in the control loop.
-> And touching the tower counts as a crash.
+> Prong one locks a destination from real exoplanets. Prong two pulls today's asteroids from NASA's live feed
+> and scores each one, without the two inputs that define "hazardous," so the model can't cheat.
 
-## 1:25-1:50 Mission Lab
+## 1:12-1:24 Route and the quantum panel
 
-**Screen:** Click **Mission Lab**. Keep seed 7. Click **Crosswind** (both catch), then **Hardest corner** (both miss). Use **4x** playback.
+**On screen:** The corridor draws on the map. Scroll to **Quantum vs. classical**: "SAME ANSWER" and "exact solver faster."
 
-> In Mission Lab, anyone can change the wind, the mass and the starting offset, and race both autopilots on
-> identical physics. Over a thousand held-out flights, the learned autopilot catches 99.2 percent and PID
-> 99.4: a statistical tie. On the hardest corner, both miss. We show the failures too.
+> Prong three runs QAOA on 12 qubits to pick a safe corridor, and brute force checks all 4,096 answers.
+> Same answer, and the panel admits the classical solver is faster.
 
-## 1:50-2:00 Close
+## 1:24-1:36 Booster catch
 
-**Screen:** Scroll to the clone snippet, or return to the landing hero.
+**On screen:** The booster descends into the tower arms. The **Booster catch** card shows the outcome, the miss distance and the RCS firings.
 
-> Real data, honest baselines, and code you can clone and retrain on a laptop in about six minutes.
+> Prong four brings the booster home. Touching the tower counts as a crash. The quantum thruster table
+> is precomputed, so quantum never runs in the control loop.
+
+## 1:36-1:52 Mission Lab
+
+**On screen:** Click **Mission Lab**. Click **Crosswind**: both boosters land side by side. Then **Hardest corner**: both read "NOT CAUGHT". Use **4x**.
+
+> In Mission Lab, crank the wind, mass and offset, and race the RL autopilot against the PID side by side
+> on identical physics. Over a thousand held-out flights: 99.2 versus 99.4 percent, a statistical tie.
+> On the hardest corner, both miss, and we show it.
+
+## 1:52-2:00 Close
+
+**On screen:** Back on the landing page, scroll to "Ready to fly it yourself?" and hover **Read the code on GitHub**.
+
+> No account, no lab badge. Real data, honest baselines, code you can run.
 > Chopsticks: elevate the ordinary.
